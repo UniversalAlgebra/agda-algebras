@@ -32,7 +32,7 @@ signature&#39;s shape).
 <a id="1208" class="Keyword">open</a> <a id="1213" class="Keyword">import</a> <a id="1220" href="Level.html" class="Module">Level</a>                           <a id="1252" class="Keyword">using</a> <a id="1258" class="Symbol">(</a> <a id="1260" href="Agda.Primitive.html#800" class="Postulate">Level</a> <a id="1266" class="Symbol">)</a>
 
 <a id="1269" class="Keyword">open</a> <a id="1274" class="Keyword">import</a> <a id="1281" href="Setoid.Congruences.ChainJoin.html" class="Module">Setoid.Congruences.ChainJoin</a>    <a id="1313" class="Keyword">using</a> <a id="1319" class="Symbol">(</a> <a id="1321" href="Setoid.Congruences.ChainJoin.html#7854" class="Function">Finitary</a> <a id="1330" class="Symbol">)</a>
-<a id="1332" class="Keyword">open</a> <a id="1337" class="Keyword">import</a> <a id="1344" href="Setoid.Varieties.Maltsev.html" class="Module">Setoid.Varieties.Maltsev</a>        <a id="1376" class="Keyword">using</a> <a id="1382" class="Symbol">(</a> <a id="1384" href="Setoid.Varieties.Maltsev.Basic.html#3295" class="Function">Sig-Maltsev</a> <a id="1396" class="Symbol">;</a> <a id="1398" href="Setoid.Varieties.Maltsev.Basic.html#3220" class="InductiveConstructor">m-Op</a> <a id="1403" class="Symbol">)</a>
+<a id="1332" class="Keyword">open</a> <a id="1337" class="Keyword">import</a> <a id="1344" href="Setoid.Varieties.Maltsev.Basic.html" class="Module">Setoid.Varieties.Maltsev.Basic</a>  <a id="1376" class="Keyword">using</a> <a id="1382" class="Symbol">(</a> <a id="1384" href="Setoid.Varieties.Maltsev.Basic.html#3301" class="Function">Sig-Maltsev</a> <a id="1396" class="Symbol">;</a> <a id="1398" href="Setoid.Varieties.Maltsev.Basic.html#3226" class="InductiveConstructor">m-Op</a> <a id="1403" class="Symbol">)</a>
 <a id="1405" class="Markup">```
 </a><a id="1409" class="Background">--&gt;
 
@@ -56,8 +56,8 @@ their arity function by pattern matching on the operation symbol — e.g. `ar-Ma
 There the witness names the identity bijection once per symbol, still a trivial one-liner.
 
 </a><a id="2202" class="Markup">```agda
-</a><a id="finitary-Sig-Maltsev"></a><a id="2210" href="Examples.Setoid.FinitarySignatures.html#2210" class="Function">finitary-Sig-Maltsev</a> <a id="2231" class="Symbol">:</a> <a id="2233" href="Setoid.Congruences.ChainJoin.html#7854" class="Function">Finitary</a> <a id="2242" href="Setoid.Varieties.Maltsev.Basic.html#3295" class="Function">Sig-Maltsev</a>
-<a id="2254" href="Examples.Setoid.FinitarySignatures.html#2210" class="Function">finitary-Sig-Maltsev</a> <a id="2275" href="Setoid.Varieties.Maltsev.Basic.html#3220" class="InductiveConstructor">m-Op</a> <a id="2280" class="Symbol">=</a> <a id="2282" class="Symbol">_</a> <a id="2284" href="Agda.Builtin.Sigma.html#252" class="InductiveConstructor Operator">,</a> <a id="2286" href="Function.Construct.Identity.html#4621" class="Function">↔-id</a> <a id="2291" class="Symbol">_</a>
+</a><a id="finitary-Sig-Maltsev"></a><a id="2210" href="Examples.Setoid.FinitarySignatures.html#2210" class="Function">finitary-Sig-Maltsev</a> <a id="2231" class="Symbol">:</a> <a id="2233" href="Setoid.Congruences.ChainJoin.html#7854" class="Function">Finitary</a> <a id="2242" href="Setoid.Varieties.Maltsev.Basic.html#3301" class="Function">Sig-Maltsev</a>
+<a id="2254" href="Examples.Setoid.FinitarySignatures.html#2210" class="Function">finitary-Sig-Maltsev</a> <a id="2275" href="Setoid.Varieties.Maltsev.Basic.html#3226" class="InductiveConstructor">m-Op</a> <a id="2280" class="Symbol">=</a> <a id="2282" class="Symbol">_</a> <a id="2284" href="Agda.Builtin.Sigma.html#252" class="InductiveConstructor Operator">,</a> <a id="2286" href="Function.Construct.Identity.html#4621" class="Function">↔-id</a> <a id="2291" class="Symbol">_</a>
 <a id="2293" class="Markup">```
 </a><a id="2297" class="Background">
 So for any finitary algebra, `jonsson-finitary⇒CongruenceDistributiveVariety fin jt` applies
