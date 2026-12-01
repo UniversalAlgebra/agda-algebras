@@ -16717,7 +16717,7 @@ hom<span class="w"> </span>𝑨<span class="w"> </span>𝑩<span class="w"> </sp
 <li><strong>Add the new form</strong>.  The new definition lives alongside the old one.</li>
 <li><strong>Mark the old form</strong>.  Add a <code>{-# WARNING_ON_USAGE old-name "Use new-name instead." #-}</code> pragma.</li>
 <li><strong>Announce in CHANGELOG.md</strong>.  Under <code>### Deprecated</code> for the in-progress <code>[Unreleased]</code> section.</li>
-<li><strong>Remove after at least one minor version</strong>.  If the deprecation landed in 3.1, the removal can happen no earlier than 3.2.</li>
+<li><strong>Remove after at least one minor version</strong>.  If the deprecation landed in 3.1, the removal can happen no earlier than 3.2.  This is a deliberate departure from Semantic Versioning, under which a removal waits for the next major version (decided 2026-12-01, after the release of 3.0.0).</li>
 </ol>
 <h3 id="what-counts-as-breaking">What counts as "breaking"<a class="headerlink" href="#what-counts-as-breaking" title="Anchor link to this section">&para;</a></h3>
 <ul>
