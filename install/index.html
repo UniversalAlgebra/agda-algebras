@@ -14131,6 +14131,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#using-the-library-from-another-flake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the library from another flake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#editor-integration-under-nix" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14323,6 +14334,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#using-the-library-from-another-flake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the library from another flake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#editor-integration-under-nix" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14461,6 +14483,38 @@ make<span class="w"> </span>clean<span class="w">   </span><span class="c1"># re
 <p>No public cache holds the pinned Agda, which Agda's own flake builds from source, so after moving either pin, push the dev shell's closure to the formalverification cache before CI runs, or CI's type-check job has to build Agda within its 30 minutes.  The push needs the cache's write token (<code>cachix authtoken</code>):</p>
 <div class="highlight"><pre><span></span><code>nix<span class="w"> </span>develop<span class="w"> </span>--profile<span class="w"> </span>/tmp/aa-dev<span class="w"> </span>-c<span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cachix<span class="w"> </span>push<span class="w"> </span>formalverification<span class="w"> </span>/tmp/aa-dev
 </code></pre></div>
+<h3 id="using-the-library-from-another-flake">Using the library from another flake<a class="headerlink" href="#using-the-library-from-another-flake" title="Anchor link to this section">&para;</a></h3>
+<p>A library that depends on agda-algebras can take this repository as a flake input and load the library's interface files from the Nix store, rather than copying the sources out of the store and checking their modules.  The flake exports the library as <code>packages.&lt;system&gt;.agda-algebras</code>: the sources, <code>agda-algebras.agda-lib</code>, and an interface file for every module, <code>Legacy/</code> included, built by Nix.  CI pushes it to the formalverification cache with the Agda environment.  The downstream flake's inputs are as follows:</p>
+<div class="highlight"><pre><span></span><code><span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
+  agda-algebras<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:ualib/agda-algebras/&lt;commit&gt;&quot;</span><span class="p">;</span>
+  nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">&quot;agda-algebras/nixpkgs&quot;</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Its own <code>.agda-lib</code> says <code>depend: standard-library-2.4 agda-algebras</code>, and the libraries file its shell writes names the standard library and the package, in a shell hook such as the following:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  cat <span class="si">${</span>agda-algebras<span class="o">.</span>packages<span class="o">.</span><span class="si">${</span>system<span class="si">}</span><span class="o">.</span>default<span class="o">.</span>libraryFile<span class="si">}</span>
+  echo <span class="s2">&quot;</span><span class="si">${</span>agda-algebras<span class="o">.</span>packages<span class="o">.</span><span class="si">${</span>system<span class="si">}</span><span class="o">.</span>agda-algebras<span class="si">}</span><span class="s2">/agda-algebras.agda-lib&quot;</span>
+  echo <span class="s2">&quot;$ROOT/&lt;downstream&gt;.agda-lib&quot;</span>
+<span class="p">}</span> <span class="o">&gt;</span> <span class="s2">&quot;$AGDA_DIR/libraries&quot;</span>
+</code></pre></div>
+<p>with the Agda of <code>agda-algebras.packages.${system}.default</code>.  Alternatively, <code>legacyPackages.&lt;system&gt;.agdaPackages</code> is the package set the flake builds from (Agda, the standard library, this library, and the set's <code>mkDerivation</code>), and <code>agda.withPackages</code> gives an Agda environment that has both libraries, while <code>mkDerivation</code> builds a downstream library's own package on this one (its <code>pname</code> names the library file, <code>&lt;pname&gt;.agda-lib</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="k">let</span> <span class="ss">ap</span> <span class="o">=</span> agda-algebras<span class="o">.</span>legacyPackages<span class="o">.</span><span class="si">${</span>system<span class="si">}</span><span class="o">.</span>agdaPackages<span class="p">;</span> <span class="k">in</span> <span class="p">{</span>
+  <span class="ss">agdaEnv</span> <span class="o">=</span> ap<span class="o">.</span>agda<span class="o">.</span>withPackages <span class="p">[</span> ap<span class="o">.</span>standard-library ap<span class="o">.</span>agda-algebras <span class="p">];</span>
+  <span class="ss">library</span> <span class="o">=</span> ap<span class="o">.</span>mkDerivation <span class="p">{</span>
+    <span class="ss">pname</span> <span class="o">=</span> <span class="s2">&quot;&lt;downstream&gt;&quot;</span><span class="p">;</span>
+    <span class="ss">version</span> <span class="o">=</span> <span class="s2">&quot;&lt;version&gt;&quot;</span><span class="p">;</span>
+    <span class="ss">src</span> <span class="o">=</span> <span class="l">./.</span><span class="p">;</span>
+    <span class="ss">buildInputs</span> <span class="o">=</span> <span class="p">[</span> ap<span class="o">.</span>standard-library ap<span class="o">.</span>agda-algebras <span class="p">];</span>
+    <span class="ss">meta</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Agda then checks none of this library's modules, on two conditions, as follows:</p>
+<ul>
+<li><strong>The pin</strong>.  The cache holds the package only for a commit that CI built, as that commit's flake builds it: the downstream's <code>agda-algebras</code> input names such a commit (a merge to <code>master</code>, say), and its nixpkgs follows agda-algebras' own, as above.  Otherwise its Nix builds the package itself (1 min 17 s on a workstation on 2026-11-30), after Agda if the cache lacks that too.</li>
+<li><strong>No Agda option on the command line</strong>.  An interface built under an option that the importing check does not use is checked again, and the store refuses the new interface: with <code>--exact-split</code> or <code>-WnoUserWarning</code> on the command line, a check fails with <code>Failed to write interface</code> and <code>permission denied</code> on the standard library's first module.  Put options in each module's <code>OPTIONS</code> pragma or in the library file's <code>flags:</code>; there, both of those options were harmless.  <code>--safe</code>, <code>--without-K</code>, <code>--profile=modules</code>, <code>--profile=internal</code> and RTS options were harmless on the command line too (Agda 2.9.0, 2026-11-30).</li>
+</ul>
+<p>The flake's check <code>checks.&lt;system&gt;.downstream</code> (<code>nix build .#checks.x86_64-linux.downstream -L</code>) checks a scratch module that imports <code>Classical.Structures.Group.Basic</code> this way, and passes only if that module is the one Agda checks.</p>
 <h3 id="editor-integration-under-nix">Editor integration under Nix<a class="headerlink" href="#editor-integration-under-nix" title="Anchor link to this section">&para;</a></h3>
 <p><code>agda-mode</code> is available inside the Nix shell. The simplest pattern is to launch your editor from within <code>nix develop</code>. If you use Emacs, <code>M-x load-library RET agda2-mode RET</code> will pick up the wrapped Agda. If you use VSCode with the <code>banacorn.agda-mode</code> extension, the extension's "Agda Path" setting can be pointed at the <code>agda</code> inside the Nix shell (use <code>which agda</code> to find the absolute path).</p>
 <p>Contributors who prefer a persistent editor configuration across shells may find <a href="https://github.com/nix-community/nix-direnv"><code>nix-direnv</code></a> useful for auto-entering the shell when they <code>cd</code> into the repo.</p>
