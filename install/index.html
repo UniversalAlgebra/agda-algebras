@@ -14484,9 +14484,9 @@ make<span class="w"> </span>clean<span class="w">   </span><span class="c1"># re
 <div class="highlight"><pre><span></span><code>nix<span class="w"> </span>develop<span class="w"> </span>--profile<span class="w"> </span>/tmp/aa-dev<span class="w"> </span>-c<span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cachix<span class="w"> </span>push<span class="w"> </span>formalverification<span class="w"> </span>/tmp/aa-dev
 </code></pre></div>
 <h3 id="using-the-library-from-another-flake">Using the library from another flake<a class="headerlink" href="#using-the-library-from-another-flake" title="Anchor link to this section">&para;</a></h3>
-<p>A library that depends on agda-algebras can take this repository as a flake input and load the library's interface files from the Nix store, rather than copying the sources out of the store and checking their modules.  The flake exports the library as <code>packages.&lt;system&gt;.agda-algebras</code>: the sources, <code>agda-algebras.agda-lib</code>, and an interface file for every module, <code>Legacy/</code> included, built by Nix.  CI pushes it to the formalverification cache with the Agda environment.  The downstream flake's inputs are as follows:</p>
+<p>A library that depends on agda-algebras can take this repository as a flake input and load the library's interface files from the Nix store, rather than copying the sources out of the store and checking their modules.  The flake exports the library as <code>packages.&lt;system&gt;.agda-algebras</code>: the sources, <code>agda-algebras.agda-lib</code>, and an interface file for every module, <code>Legacy/</code> included, built by Nix.  CI pushes it to the formalverification cache with the Agda environment.  The downstream flake's inputs, pinned to the release <code>v3.0.0</code>, are as follows:</p>
 <div class="highlight"><pre><span></span><code><span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
-  agda-algebras<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:ualib/agda-algebras/&lt;commit&gt;&quot;</span><span class="p">;</span>
+  agda-algebras<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:ualib/agda-algebras/v3.0.0&quot;</span><span class="p">;</span>
   nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">&quot;agda-algebras/nixpkgs&quot;</span><span class="p">;</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -14511,7 +14511,7 @@ make<span class="w"> </span>clean<span class="w">   </span><span class="c1"># re
 </code></pre></div>
 <p>Agda then checks none of this library's modules, on two conditions, as follows:</p>
 <ul>
-<li><strong>The pin</strong>.  The cache holds the package only for a commit that CI built, as that commit's flake builds it: the downstream's <code>agda-algebras</code> input names such a commit (a merge to <code>master</code>, say), and its nixpkgs follows agda-algebras' own, as above.  Otherwise its Nix builds the package itself (1 min 17 s on a workstation on 2026-11-30), after Agda if the cache lacks that too.</li>
+<li><strong>The pin</strong>.  The cache holds the package only for a commit that CI built, as that commit's flake builds it: the downstream's <code>agda-algebras</code> input names a release tag, such as <code>v3.0.0</code>, or another such commit (a merge to <code>master</code>, say), and its nixpkgs follows agda-algebras' own, as above.  A release tag names the merge commit of its pull request, which CI built and pushed on the merge.  Otherwise its Nix builds the package itself (1 min 17 s on a workstation on 2026-11-30), after Agda if the cache lacks that too.</li>
 <li><strong>No Agda option on the command line</strong>.  An interface built under an option that the importing check does not use is checked again, and the store refuses the new interface: with <code>--exact-split</code> or <code>-WnoUserWarning</code> on the command line, a check fails with <code>Failed to write interface</code> and <code>permission denied</code> on the standard library's first module.  Put options in each module's <code>OPTIONS</code> pragma or in the library file's <code>flags:</code>; there, both of those options were harmless.  <code>--safe</code>, <code>--without-K</code>, <code>--profile=modules</code>, <code>--profile=internal</code> and RTS options were harmless on the command line too (Agda 2.9.0, 2026-11-30).</li>
 </ul>
 <p>The flake's check <code>checks.&lt;system&gt;.downstream</code> (<code>nix build .#checks.x86_64-linux.downstream -L</code>) checks a scratch module that imports <code>Classical.Structures.Group.Basic</code> this way, and passes only if that module is the one Agda checks.</p>
@@ -14647,7 +14647,7 @@ make<span class="w"> </span>check<span class="w">               </span><span cla
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2018&ndash;2026 the agda-algebras development team. Documentation under CC BY-SA 4.0. &middot; Sibling library: <a href="https://github.com/ualib/agda-lattices">agda-lattices</a>
+      Copyright &copy; 2018&ndash;2026 the agda-algebras development team. Documentation under CC BY 4.0. &middot; Sibling library: <a href="https://github.com/ualib/agda-lattices">agda-lattices</a>
     </div>
   
   
