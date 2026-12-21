@@ -28,6 +28,9 @@ of more use than a list.
 
    +  [Classical.Structures.Group.Basic][]:
       `Group`{.AgdaFunction} and the named accessors;
+   +  [Classical.Structures.Group.Arithmetic][]:
+      three identities and one implication of left and right division in an
+      arbitrary group, with their elements explicit;
    +  [Classical.Structures.Group.AbelianGroup][]: commutative groups.
 
 +  **Subgroups**.
@@ -92,41 +95,42 @@ of more use than a list.
    +  [Classical.Structures.Group.Complexes][]:
       complex products.
 
-</a><a id="3640" class="Markup">```agda
-</a><a id="3648" class="Symbol">{-#</a> <a id="3652" class="Keyword">OPTIONS</a> <a id="3660" class="Pragma">--without-K</a> <a id="3672" class="Pragma">--exact-split</a> <a id="3686" class="Pragma">--safe</a> <a id="3693" class="Symbol">#-}</a>
+</a><a id="3818" class="Markup">```agda
+</a><a id="3826" class="Symbol">{-#</a> <a id="3830" class="Keyword">OPTIONS</a> <a id="3838" class="Pragma">--without-K</a> <a id="3850" class="Pragma">--exact-split</a> <a id="3864" class="Pragma">--safe</a> <a id="3871" class="Symbol">#-}</a>
 
-<a id="3698" class="Keyword">module</a> <a id="3705" href="Classical.Structures.Group.html" class="Module">Classical.Structures.Group</a> <a id="3732" class="Keyword">where</a>
+<a id="3876" class="Keyword">module</a> <a id="3883" href="Classical.Structures.Group.html" class="Module">Classical.Structures.Group</a> <a id="3910" class="Keyword">where</a>
 
-<a id="3739" class="Keyword">open</a> <a id="3744" class="Keyword">import</a> <a id="3751" href="Classical.Structures.Group.Basic.html" class="Module">Classical.Structures.Group.Basic</a>                   <a id="3802" class="Keyword">public</a>
+<a id="3917" class="Keyword">open</a> <a id="3922" class="Keyword">import</a> <a id="3929" href="Classical.Structures.Group.Basic.html" class="Module">Classical.Structures.Group.Basic</a>                   <a id="3980" class="Keyword">public</a>
 
-<a id="3810" class="Keyword">open</a> <a id="3815" class="Keyword">import</a> <a id="3822" href="Classical.Structures.Group.AbelianGroup.html" class="Module">Classical.Structures.Group.AbelianGroup</a>            <a id="3873" class="Keyword">public</a>
-<a id="3880" class="Keyword">open</a> <a id="3885" class="Keyword">import</a> <a id="3892" href="Classical.Structures.Group.Centralizer.html" class="Module">Classical.Structures.Group.Centralizer</a>             <a id="3943" class="Keyword">public</a>
-<a id="3950" class="Keyword">open</a> <a id="3955" class="Keyword">import</a> <a id="3962" href="Classical.Structures.Group.Commutator.html" class="Module">Classical.Structures.Group.Commutator</a>              <a id="4013" class="Keyword">public</a>
-<a id="4020" class="Keyword">open</a> <a id="4025" class="Keyword">import</a> <a id="4032" href="Classical.Structures.Group.Complements.html" class="Module">Classical.Structures.Group.Complements</a>             <a id="4083" class="Keyword">public</a>
-<a id="4090" class="Keyword">open</a> <a id="4095" class="Keyword">import</a> <a id="4102" href="Classical.Structures.Group.Complexes.html" class="Module">Classical.Structures.Group.Complexes</a>               <a id="4153" class="Keyword">public</a>
-<a id="4160" class="Keyword">open</a> <a id="4165" class="Keyword">import</a> <a id="4172" href="Classical.Structures.Group.Congruences.html" class="Module">Classical.Structures.Group.Congruences</a>             <a id="4223" class="Keyword">public</a>
-<a id="4230" class="Keyword">open</a> <a id="4235" class="Keyword">import</a> <a id="4242" href="Classical.Structures.Group.Conjugation.html" class="Module">Classical.Structures.Group.Conjugation</a>             <a id="4293" class="Keyword">public</a>
-<a id="4300" class="Keyword">open</a> <a id="4305" class="Keyword">import</a> <a id="4312" href="Classical.Structures.Group.Cosets.html" class="Module">Classical.Structures.Group.Cosets</a>                  <a id="4363" class="Keyword">public</a>
-<a id="4370" class="Keyword">open</a> <a id="4375" class="Keyword">import</a> <a id="4382" href="Classical.Structures.Group.Dedekind.html" class="Module">Classical.Structures.Group.Dedekind</a>                <a id="4433" class="Keyword">public</a>
-<a id="4440" class="Keyword">open</a> <a id="4445" class="Keyword">import</a> <a id="4452" href="Classical.Structures.Group.Diagonal.html" class="Module">Classical.Structures.Group.Diagonal</a>                <a id="4503" class="Keyword">public</a>
-<a id="4510" class="Keyword">open</a> <a id="4515" class="Keyword">import</a> <a id="4522" href="Classical.Structures.Group.GSet.html" class="Module">Classical.Structures.Group.GSet</a>                    <a id="4573" class="Keyword">public</a>
-<a id="4580" class="Keyword">open</a> <a id="4585" class="Keyword">import</a> <a id="4592" href="Classical.Structures.Group.IndexAction.html" class="Module">Classical.Structures.Group.IndexAction</a>             <a id="4643" class="Keyword">public</a>
-<a id="4650" class="Keyword">open</a> <a id="4655" class="Keyword">import</a> <a id="4662" href="Classical.Structures.Group.MaximalSubgroup.html" class="Module">Classical.Structures.Group.MaximalSubgroup</a>         <a id="4713" class="Keyword">public</a>
-<a id="4720" class="Keyword">open</a> <a id="4725" class="Keyword">import</a> <a id="4732" href="Classical.Structures.Group.MinimalNormal.html" class="Module">Classical.Structures.Group.MinimalNormal</a>           <a id="4783" class="Keyword">public</a>
-<a id="4790" class="Keyword">open</a> <a id="4795" class="Keyword">import</a> <a id="4802" href="Classical.Structures.Group.MinimalNormalDescent.html" class="Module">Classical.Structures.Group.MinimalNormalDescent</a>    <a id="4853" class="Keyword">public</a>
-<a id="4860" class="Keyword">open</a> <a id="4865" class="Keyword">import</a> <a id="4872" href="Classical.Structures.Group.NormalClosure.html" class="Module">Classical.Structures.Group.NormalClosure</a>           <a id="4923" class="Keyword">public</a>
-<a id="4930" class="Keyword">open</a> <a id="4935" class="Keyword">import</a> <a id="4942" href="Classical.Structures.Group.NormalCore.html" class="Module">Classical.Structures.Group.NormalCore</a>              <a id="4993" class="Keyword">public</a>
-<a id="5000" class="Keyword">open</a> <a id="5005" class="Keyword">import</a> <a id="5012" href="Classical.Structures.Group.NormalSubgroupLattice.html" class="Module">Classical.Structures.Group.NormalSubgroupLattice</a>   <a id="5063" class="Keyword">public</a>
-<a id="5070" class="Keyword">open</a> <a id="5075" class="Keyword">import</a> <a id="5082" href="Classical.Structures.Group.PartitionSubgroup.html" class="Module">Classical.Structures.Group.PartitionSubgroup</a>       <a id="5133" class="Keyword">public</a>
-<a id="5140" class="Keyword">open</a> <a id="5145" class="Keyword">import</a> <a id="5152" href="Classical.Structures.Group.Power.html" class="Module">Classical.Structures.Group.Power</a>                   <a id="5203" class="Keyword">public</a>
-<a id="5210" class="Keyword">open</a> <a id="5215" class="Keyword">import</a> <a id="5222" href="Classical.Structures.Group.PowerCollapse.html" class="Module">Classical.Structures.Group.PowerCollapse</a>           <a id="5273" class="Keyword">public</a>
-<a id="5280" class="Keyword">open</a> <a id="5285" class="Keyword">import</a> <a id="5292" href="Classical.Structures.Group.Product.html" class="Module">Classical.Structures.Group.Product</a>                 <a id="5343" class="Keyword">public</a>
-<a id="5350" class="Keyword">open</a> <a id="5355" class="Keyword">import</a> <a id="5362" href="Classical.Structures.Group.RegularAction.html" class="Module">Classical.Structures.Group.RegularAction</a>           <a id="5413" class="Keyword">public</a>
-<a id="5420" class="Keyword">open</a> <a id="5425" class="Keyword">import</a> <a id="5432" href="Classical.Structures.Group.Simple.html" class="Module">Classical.Structures.Group.Simple</a>                  <a id="5483" class="Keyword">public</a>
-<a id="5490" class="Keyword">open</a> <a id="5495" class="Keyword">import</a> <a id="5502" href="Classical.Structures.Group.SubgroupClassification.html" class="Module">Classical.Structures.Group.SubgroupClassification</a>  <a id="5553" class="Keyword">public</a>
-<a id="5560" class="Keyword">open</a> <a id="5565" class="Keyword">import</a> <a id="5572" href="Classical.Structures.Group.SubgroupLattice.html" class="Module">Classical.Structures.Group.SubgroupLattice</a>         <a id="5623" class="Keyword">public</a>
-<a id="5630" class="Keyword">open</a> <a id="5635" class="Keyword">import</a> <a id="5642" href="Classical.Structures.Group.Subgroups.html" class="Module">Classical.Structures.Group.Subgroups</a>               <a id="5693" class="Keyword">public</a>
-<a id="5700" class="Keyword">open</a> <a id="5705" class="Keyword">import</a> <a id="5712" href="Classical.Structures.Group.TableGroup.html" class="Module">Classical.Structures.Group.TableGroup</a>              <a id="5763" class="Keyword">public</a>
-<a id="5770" class="Keyword">open</a> <a id="5775" class="Keyword">import</a> <a id="5782" href="Classical.Structures.Group.Wreath.html" class="Module">Classical.Structures.Group.Wreath</a>                  <a id="5833" class="Keyword">public</a>
-<a id="5840" class="Markup">```
+<a id="3988" class="Keyword">open</a> <a id="3993" class="Keyword">import</a> <a id="4000" href="Classical.Structures.Group.AbelianGroup.html" class="Module">Classical.Structures.Group.AbelianGroup</a>            <a id="4051" class="Keyword">public</a>
+<a id="4058" class="Keyword">open</a> <a id="4063" class="Keyword">import</a> <a id="4070" href="Classical.Structures.Group.Arithmetic.html" class="Module">Classical.Structures.Group.Arithmetic</a>              <a id="4121" class="Keyword">public</a>
+<a id="4128" class="Keyword">open</a> <a id="4133" class="Keyword">import</a> <a id="4140" href="Classical.Structures.Group.Centralizer.html" class="Module">Classical.Structures.Group.Centralizer</a>             <a id="4191" class="Keyword">public</a>
+<a id="4198" class="Keyword">open</a> <a id="4203" class="Keyword">import</a> <a id="4210" href="Classical.Structures.Group.Commutator.html" class="Module">Classical.Structures.Group.Commutator</a>              <a id="4261" class="Keyword">public</a>
+<a id="4268" class="Keyword">open</a> <a id="4273" class="Keyword">import</a> <a id="4280" href="Classical.Structures.Group.Complements.html" class="Module">Classical.Structures.Group.Complements</a>             <a id="4331" class="Keyword">public</a>
+<a id="4338" class="Keyword">open</a> <a id="4343" class="Keyword">import</a> <a id="4350" href="Classical.Structures.Group.Complexes.html" class="Module">Classical.Structures.Group.Complexes</a>               <a id="4401" class="Keyword">public</a>
+<a id="4408" class="Keyword">open</a> <a id="4413" class="Keyword">import</a> <a id="4420" href="Classical.Structures.Group.Congruences.html" class="Module">Classical.Structures.Group.Congruences</a>             <a id="4471" class="Keyword">public</a>
+<a id="4478" class="Keyword">open</a> <a id="4483" class="Keyword">import</a> <a id="4490" href="Classical.Structures.Group.Conjugation.html" class="Module">Classical.Structures.Group.Conjugation</a>             <a id="4541" class="Keyword">public</a>
+<a id="4548" class="Keyword">open</a> <a id="4553" class="Keyword">import</a> <a id="4560" href="Classical.Structures.Group.Cosets.html" class="Module">Classical.Structures.Group.Cosets</a>                  <a id="4611" class="Keyword">public</a>
+<a id="4618" class="Keyword">open</a> <a id="4623" class="Keyword">import</a> <a id="4630" href="Classical.Structures.Group.Dedekind.html" class="Module">Classical.Structures.Group.Dedekind</a>                <a id="4681" class="Keyword">public</a>
+<a id="4688" class="Keyword">open</a> <a id="4693" class="Keyword">import</a> <a id="4700" href="Classical.Structures.Group.Diagonal.html" class="Module">Classical.Structures.Group.Diagonal</a>                <a id="4751" class="Keyword">public</a>
+<a id="4758" class="Keyword">open</a> <a id="4763" class="Keyword">import</a> <a id="4770" href="Classical.Structures.Group.GSet.html" class="Module">Classical.Structures.Group.GSet</a>                    <a id="4821" class="Keyword">public</a>
+<a id="4828" class="Keyword">open</a> <a id="4833" class="Keyword">import</a> <a id="4840" href="Classical.Structures.Group.IndexAction.html" class="Module">Classical.Structures.Group.IndexAction</a>             <a id="4891" class="Keyword">public</a>
+<a id="4898" class="Keyword">open</a> <a id="4903" class="Keyword">import</a> <a id="4910" href="Classical.Structures.Group.MaximalSubgroup.html" class="Module">Classical.Structures.Group.MaximalSubgroup</a>         <a id="4961" class="Keyword">public</a>
+<a id="4968" class="Keyword">open</a> <a id="4973" class="Keyword">import</a> <a id="4980" href="Classical.Structures.Group.MinimalNormal.html" class="Module">Classical.Structures.Group.MinimalNormal</a>           <a id="5031" class="Keyword">public</a>
+<a id="5038" class="Keyword">open</a> <a id="5043" class="Keyword">import</a> <a id="5050" href="Classical.Structures.Group.MinimalNormalDescent.html" class="Module">Classical.Structures.Group.MinimalNormalDescent</a>    <a id="5101" class="Keyword">public</a>
+<a id="5108" class="Keyword">open</a> <a id="5113" class="Keyword">import</a> <a id="5120" href="Classical.Structures.Group.NormalClosure.html" class="Module">Classical.Structures.Group.NormalClosure</a>           <a id="5171" class="Keyword">public</a>
+<a id="5178" class="Keyword">open</a> <a id="5183" class="Keyword">import</a> <a id="5190" href="Classical.Structures.Group.NormalCore.html" class="Module">Classical.Structures.Group.NormalCore</a>              <a id="5241" class="Keyword">public</a>
+<a id="5248" class="Keyword">open</a> <a id="5253" class="Keyword">import</a> <a id="5260" href="Classical.Structures.Group.NormalSubgroupLattice.html" class="Module">Classical.Structures.Group.NormalSubgroupLattice</a>   <a id="5311" class="Keyword">public</a>
+<a id="5318" class="Keyword">open</a> <a id="5323" class="Keyword">import</a> <a id="5330" href="Classical.Structures.Group.PartitionSubgroup.html" class="Module">Classical.Structures.Group.PartitionSubgroup</a>       <a id="5381" class="Keyword">public</a>
+<a id="5388" class="Keyword">open</a> <a id="5393" class="Keyword">import</a> <a id="5400" href="Classical.Structures.Group.Power.html" class="Module">Classical.Structures.Group.Power</a>                   <a id="5451" class="Keyword">public</a>
+<a id="5458" class="Keyword">open</a> <a id="5463" class="Keyword">import</a> <a id="5470" href="Classical.Structures.Group.PowerCollapse.html" class="Module">Classical.Structures.Group.PowerCollapse</a>           <a id="5521" class="Keyword">public</a>
+<a id="5528" class="Keyword">open</a> <a id="5533" class="Keyword">import</a> <a id="5540" href="Classical.Structures.Group.Product.html" class="Module">Classical.Structures.Group.Product</a>                 <a id="5591" class="Keyword">public</a>
+<a id="5598" class="Keyword">open</a> <a id="5603" class="Keyword">import</a> <a id="5610" href="Classical.Structures.Group.RegularAction.html" class="Module">Classical.Structures.Group.RegularAction</a>           <a id="5661" class="Keyword">public</a>
+<a id="5668" class="Keyword">open</a> <a id="5673" class="Keyword">import</a> <a id="5680" href="Classical.Structures.Group.Simple.html" class="Module">Classical.Structures.Group.Simple</a>                  <a id="5731" class="Keyword">public</a>
+<a id="5738" class="Keyword">open</a> <a id="5743" class="Keyword">import</a> <a id="5750" href="Classical.Structures.Group.SubgroupClassification.html" class="Module">Classical.Structures.Group.SubgroupClassification</a>  <a id="5801" class="Keyword">public</a>
+<a id="5808" class="Keyword">open</a> <a id="5813" class="Keyword">import</a> <a id="5820" href="Classical.Structures.Group.SubgroupLattice.html" class="Module">Classical.Structures.Group.SubgroupLattice</a>         <a id="5871" class="Keyword">public</a>
+<a id="5878" class="Keyword">open</a> <a id="5883" class="Keyword">import</a> <a id="5890" href="Classical.Structures.Group.Subgroups.html" class="Module">Classical.Structures.Group.Subgroups</a>               <a id="5941" class="Keyword">public</a>
+<a id="5948" class="Keyword">open</a> <a id="5953" class="Keyword">import</a> <a id="5960" href="Classical.Structures.Group.TableGroup.html" class="Module">Classical.Structures.Group.TableGroup</a>              <a id="6011" class="Keyword">public</a>
+<a id="6018" class="Keyword">open</a> <a id="6023" class="Keyword">import</a> <a id="6030" href="Classical.Structures.Group.Wreath.html" class="Module">Classical.Structures.Group.Wreath</a>                  <a id="6081" class="Keyword">public</a>
+<a id="6088" class="Markup">```
 </a></pre></body></html>
