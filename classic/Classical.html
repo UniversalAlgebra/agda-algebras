@@ -40,16 +40,21 @@ Each concrete structure `X` ships as a quintuple of files, organized into five p
    `ℓ₀`–`ℓ₀` case, for downstream consumers (finite-template CSP, small finite
    lattices and groups, tutorial contexts) that do not need polymorphism.
 
-The five subtrees above are the *constituent* files of each structure.  A sixth
+The five subtrees above are the *constituent* files of each structure.  A further
 parallel subtree, [`Classical/Properties`][Classical.Properties], collects
 *derived* results: theorems about a fixed inhabitant of one of the structures (the
 order-theoretic view of a lattice, uniqueness of inverses in a group, `0 · x ≈ 0` in
 a ring) rather than part of the structure&#39;s definition.  Properties is sparser than
 the quintuple subtrees; it accretes per structure as concrete derived results land.
 
+Another, [`Classical/Sealed`][Classical.Sealed], holds the *sealed views*: the
+structure on the same setoid with its operations behind `opaque`, in which a
+development applies lemmas at a concrete structure whose operations compute,
+while it computes in the structure itself.
+
 The first axis (Signatures, Theories, Structures, Bundles, Small, plus Properties
-for derived results) is orthogonal to the second axis, which is the specific
-structure under consideration.
+for derived results and Sealed for sealed views) is orthogonal to the second axis,
+which is the specific structure under consideration.
 
 
 ### Cubical portability discipline
@@ -69,23 +74,24 @@ and the `Properties` aggregator was added in M3-7 for per-structure
 derived-results modules.
 
 
-</a><a id="3105" class="Markup">```agda
-</a><a id="3113" class="Symbol">{-#</a> <a id="3117" class="Keyword">OPTIONS</a> <a id="3125" class="Pragma">--without-K</a> <a id="3137" class="Pragma">--exact-split</a> <a id="3151" class="Pragma">--safe</a> <a id="3158" class="Symbol">#-}</a>
+</a><a id="3412" class="Markup">```agda
+</a><a id="3420" class="Symbol">{-#</a> <a id="3424" class="Keyword">OPTIONS</a> <a id="3432" class="Pragma">--without-K</a> <a id="3444" class="Pragma">--exact-split</a> <a id="3458" class="Pragma">--safe</a> <a id="3465" class="Symbol">#-}</a>
 
-<a id="3163" class="Keyword">module</a> <a id="3170" href="Classical.html" class="Module">Classical</a> <a id="3180" class="Keyword">where</a>
+<a id="3470" class="Keyword">module</a> <a id="3477" href="Classical.html" class="Module">Classical</a> <a id="3487" class="Keyword">where</a>
 
-<a id="3187" class="Keyword">open</a> <a id="3192" class="Keyword">import</a> <a id="3199" href="Classical.Bundles.html" class="Module">Classical.Bundles</a>          <a id="3226" class="Keyword">public</a>
-<a id="3233" class="Keyword">open</a> <a id="3238" class="Keyword">import</a> <a id="3245" href="Classical.Categories.html" class="Module">Classical.Categories</a>       <a id="3272" class="Keyword">public</a>
-<a id="3279" class="Keyword">open</a> <a id="3284" class="Keyword">import</a> <a id="3291" href="Classical.Equations.html" class="Module">Classical.Equations</a>        <a id="3318" class="Keyword">public</a>
-<a id="3325" class="Keyword">open</a> <a id="3330" class="Keyword">import</a> <a id="3337" href="Classical.Interpretations.html" class="Module">Classical.Interpretations</a>  <a id="3364" class="Keyword">public</a>
-<a id="3371" class="Keyword">open</a> <a id="3376" class="Keyword">import</a> <a id="3383" href="Classical.Operations.html" class="Module">Classical.Operations</a>       <a id="3410" class="Keyword">public</a>
-<a id="3417" class="Keyword">open</a> <a id="3422" class="Keyword">import</a> <a id="3429" href="Classical.Properties.html" class="Module">Classical.Properties</a>       <a id="3456" class="Keyword">public</a>
-<a id="3463" class="Keyword">open</a> <a id="3468" class="Keyword">import</a> <a id="3475" href="Classical.Signatures.html" class="Module">Classical.Signatures</a>       <a id="3502" class="Keyword">public</a>
-<a id="3509" class="Keyword">open</a> <a id="3514" class="Keyword">import</a> <a id="3521" href="Classical.Small.html" class="Module">Classical.Small</a>
-<a id="3537" class="Keyword">open</a> <a id="3542" class="Keyword">import</a> <a id="3549" href="Classical.Structures.html" class="Module">Classical.Structures</a>       <a id="3576" class="Keyword">public</a>
-<a id="3583" class="Keyword">open</a> <a id="3588" class="Keyword">import</a> <a id="3595" href="Classical.Theories.html" class="Module">Classical.Theories</a>         <a id="3622" class="Keyword">public</a>
-<a id="3629" class="Markup">```
-</a><a id="3633" class="Background">
+<a id="3494" class="Keyword">open</a> <a id="3499" class="Keyword">import</a> <a id="3506" href="Classical.Bundles.html" class="Module">Classical.Bundles</a>          <a id="3533" class="Keyword">public</a>
+<a id="3540" class="Keyword">open</a> <a id="3545" class="Keyword">import</a> <a id="3552" href="Classical.Categories.html" class="Module">Classical.Categories</a>       <a id="3579" class="Keyword">public</a>
+<a id="3586" class="Keyword">open</a> <a id="3591" class="Keyword">import</a> <a id="3598" href="Classical.Equations.html" class="Module">Classical.Equations</a>        <a id="3625" class="Keyword">public</a>
+<a id="3632" class="Keyword">open</a> <a id="3637" class="Keyword">import</a> <a id="3644" href="Classical.Interpretations.html" class="Module">Classical.Interpretations</a>  <a id="3671" class="Keyword">public</a>
+<a id="3678" class="Keyword">open</a> <a id="3683" class="Keyword">import</a> <a id="3690" href="Classical.Operations.html" class="Module">Classical.Operations</a>       <a id="3717" class="Keyword">public</a>
+<a id="3724" class="Keyword">open</a> <a id="3729" class="Keyword">import</a> <a id="3736" href="Classical.Properties.html" class="Module">Classical.Properties</a>       <a id="3763" class="Keyword">public</a>
+<a id="3770" class="Keyword">open</a> <a id="3775" class="Keyword">import</a> <a id="3782" href="Classical.Sealed.html" class="Module">Classical.Sealed</a>           <a id="3809" class="Keyword">public</a>
+<a id="3816" class="Keyword">open</a> <a id="3821" class="Keyword">import</a> <a id="3828" href="Classical.Signatures.html" class="Module">Classical.Signatures</a>       <a id="3855" class="Keyword">public</a>
+<a id="3862" class="Keyword">open</a> <a id="3867" class="Keyword">import</a> <a id="3874" href="Classical.Small.html" class="Module">Classical.Small</a>
+<a id="3890" class="Keyword">open</a> <a id="3895" class="Keyword">import</a> <a id="3902" href="Classical.Structures.html" class="Module">Classical.Structures</a>       <a id="3929" class="Keyword">public</a>
+<a id="3936" class="Keyword">open</a> <a id="3941" class="Keyword">import</a> <a id="3948" href="Classical.Theories.html" class="Module">Classical.Theories</a>         <a id="3975" class="Keyword">public</a>
+<a id="3982" class="Markup">```
+</a><a id="3986" class="Background">
 ---
 
 [^1]: See [ADR-001][ADR-001].
