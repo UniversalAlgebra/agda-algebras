@@ -6157,6 +6157,8 @@
       
         
       
+        
+      
     
     
     
@@ -6250,6 +6252,34 @@
     
   
     Group
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GroupTheory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupTheory
   
 
     
@@ -14427,20 +14457,29 @@ evaluation through its operations, and what it gains is that Agda compares two
 spellings of a term argument by argument: each side reduces to an application of
 the sealed interpretation and no further.  The reason is the cost of those
 comparisons at structures whose operations compute, which <a href="/adr/002-classical-layer-design/">ADR-002</a>
-records with its measurements; the sealed views are the remedy it adopts.</p>
+records with its measurements; the sealed views are the remedy it adopts.
+Beside the view for groups, <a href="/Classical/Sealed/GroupTheory/">Classical.Sealed.GroupTheory</a> moves the rest of
+the group theory of <code>Classical/Structures/Group/</code> that is built from the
+operations (normality, normal subgroups, centralizers, simplicity and the rest)
+between a group and its sealed view.</p>
 <p>There are views for groups, rings and commutative rings, the structures at which
 the cost was measured.  The lemmas that every view has, one for each operation,
 carry a per-structure suffix (<code>-group</code>, <code>-ring</code>, <code>-cr</code>), as in
 <a href="/Classical/Bundles/">Classical.Bundles</a>, so that this umbrella can export every view without
-collision; the lemmas that move subgroups belong to the view for groups alone
+collision, and so do the other lemmas that say an element built from a group's
+operations agrees with the same element built in the sealed view
+(<code class="AgdaFunction">sealed-∙-cong-group</code>, <code class="AgdaFunction">sealed-conj-group</code>,
+<code class="AgdaFunction">sealed-commutator-group</code>).  The lemmas that move a predicate or a
+property (subgroups, normality, simplicity and the rest) belong to groups alone
 and carry none.</p>
-<pre class="Agda"><a id="1537" class="Symbol">{-#</a> <a id="1541" class="Keyword">OPTIONS</a> <a id="1549" class="Pragma">--without-K</a> <a id="1561" class="Pragma">--exact-split</a> <a id="1575" class="Pragma">--safe</a> <a id="1582" class="Symbol">#-}</a>
+<pre class="Agda"><a id="2109" class="Symbol">{-#</a> <a id="2113" class="Keyword">OPTIONS</a> <a id="2121" class="Pragma">--without-K</a> <a id="2133" class="Pragma">--exact-split</a> <a id="2147" class="Pragma">--safe</a> <a id="2154" class="Symbol">#-}</a>
 
-<a id="1587" class="Keyword">module</a> <a id="1594" href="/Classical/Sealed/" class="Module">Classical.Sealed</a> <a id="1611" class="Keyword">where</a>
+<a id="2159" class="Keyword">module</a> <a id="2166" href="/Classical/Sealed/" class="Module">Classical.Sealed</a> <a id="2183" class="Keyword">where</a>
 
-<a id="1618" class="Keyword">open</a> <a id="1623" class="Keyword">import</a> <a id="1630" href="/Classical/Sealed/CommutativeRing/" class="Module">Classical.Sealed.CommutativeRing</a> <a id="1663" class="Keyword">public</a>
-<a id="1670" class="Keyword">open</a> <a id="1675" class="Keyword">import</a> <a id="1682" href="/Classical/Sealed/Group/" class="Module">Classical.Sealed.Group</a> <a id="1705" class="Keyword">public</a>
-<a id="1712" class="Keyword">open</a> <a id="1717" class="Keyword">import</a> <a id="1724" href="/Classical/Sealed/Ring/" class="Module">Classical.Sealed.Ring</a> <a id="1746" class="Keyword">public</a>
+<a id="2190" class="Keyword">open</a> <a id="2195" class="Keyword">import</a> <a id="2202" href="/Classical/Sealed/CommutativeRing/" class="Module">Classical.Sealed.CommutativeRing</a> <a id="2235" class="Keyword">public</a>
+<a id="2242" class="Keyword">open</a> <a id="2247" class="Keyword">import</a> <a id="2254" href="/Classical/Sealed/Group/" class="Module">Classical.Sealed.Group</a> <a id="2277" class="Keyword">public</a>
+<a id="2284" class="Keyword">open</a> <a id="2289" class="Keyword">import</a> <a id="2296" href="/Classical/Sealed/GroupTheory/" class="Module">Classical.Sealed.GroupTheory</a> <a id="2325" class="Keyword">public</a>
+<a id="2332" class="Keyword">open</a> <a id="2337" class="Keyword">import</a> <a id="2344" href="/Classical/Sealed/Ring/" class="Module">Classical.Sealed.Ring</a> <a id="2366" class="Keyword">public</a>
 </pre>
 
 <!-- File: docs/_links.md -->

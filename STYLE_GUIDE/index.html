@@ -6148,6 +6148,8 @@
       
         
       
+        
+      
     
     
     
@@ -6241,6 +6243,34 @@
     
   
     Group
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Classical/Sealed/GroupTheory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupTheory
   
 
     
@@ -16908,8 +16938,8 @@ proof<span class="w"> </span><span class="ow">=</span><span class="w"> </span>be
 <li><strong>State lemmas for an arbitrary structure</strong>.  A lemma about groups is stated and proved for an arbitrary group, <code>(𝒢 : Group α ρ)</code>, and applied at a concrete one with its elements given.</li>
 <li><strong>Apply lemmas in the sealed view</strong>.  A module that applies lemmas at a concrete group works in its sealed view <code>Sealedᵍᵖ 𝒢</code> (<code>Classical.Sealed.Group</code>; <code>Sealedʳᵍ</code> and <code>Sealedᶜʳᵍ</code> for rings), whose operations do not unfold, so that every such comparison is argument by argument (under 10 ms at every structure measured).  It computes (by <code>refl</code>, by a decision procedure) in <code>𝒢</code> itself, and it carries results between <code>𝒢</code> and the sealed view as follows:<ul>
 <li><strong>Moving a product</strong>.  To move a product between <code>𝒢</code> and its sealed view is to prove that the product taken in one equals the same product taken in the other.  That proof is itself a comparison at <code>𝒢</code>, so the next rule, "Otherwise, one spelling on both sides", applies to it: a product moves by <code>sealed-∙-cong-group</code>, one factor at a time, with the side of <code>𝒢</code> written in <code>Group-Op</code>'s own names and every element given (34 ms at eight factors of S₃ × V₄, versus 6 s with the names of two openings on the side of <code>𝒢</code>).</li>
-<li><strong>Implicit elements</strong>.  The seal leaves the equality as it is, so an implicit element that Agda would read off an equation is given in the sealed view, as it is in <code>𝒢</code>.</li>
-<li><strong>Subgroups and other predicates</strong>.  Subgroups move with <code>sealed-subgroup</code> and <code>unsealed-subgroup</code>.  Normality and the other predicates built from the operations have no lemma yet, and for rings only the operations move.</li>
+<li><strong>Implicit elements</strong>.  The seal leaves the equality as it is, so an implicit element that Agda would read off an equation is given in the sealed view, as it is in <code>𝒢</code>.  The same goes for the element of an inclusion <code>A ⊆ B</code> whose <code>A</code> is a predicate of <code>𝒢</code>: at a concrete group a use gives it (<code>sealed-centralizer 𝒢 N {g}</code>), since Agda finds it by unification at <code>𝒢</code> (at S₃ × V₄ the centralizer took 10 and 11 ms with the element left to Agda, and under 10 ms with it given; <code>probes/README.md</code>, sitting S6).</li>
+<li><strong>Subgroups and other predicates</strong>.  Subgroups move with <code>sealed-subgroup</code> and <code>unsealed-subgroup</code> (<code>Classical.Sealed.Group</code>).  Normality, normal subgroups in both forms, and the other predicates of <code>Classical/Structures/Group/</code> built from the operations move with the lemmas of <code>Classical.Sealed.GroupTheory</code>: <code>sealed-isNormal</code>, <code>sealed-normalSubgroup</code>, <code>sealed-isNormalSubgroup</code>, <code>sealed-isSimple</code> and the rest, each with its converse <code>unsealed-…</code>, and <code>sealed-conj-group</code> and <code>sealed-commutator-group</code> for the conjugate and the commutator.  These lemmas never open the seal, so the ones that apply a predicate to an element built from the operations (<code>sealed-isNormal</code>, for one) take the hypothesis that the predicate respects the equality, which a subgroup supplies.  What is built from the congruences of the group's algebra (the normal closure, the lattice of normal subgroups) has no such lemma, and for rings only the operations move.</li>
 <li><strong>Standard-library lemmas</strong>.  A standard-library lemma is applied at the bundle view of the sealed view, <code>⟨ Sealedᵍᵖ 𝒢 ⟩ᵍᵖ</code>; the bundle view of <code>𝒢</code> itself costs what <code>Group-Op</code> costs.</li>
 <li><strong>Opening the seal</strong>.  The seal can be opened, by an <code>opaque</code> block with <code>unfolding sealed-interp</code>, and inside that block a comparison costs what it costs at <code>𝒢</code>.  That suits a small fact about named elements, and it is not a way around this rule.</li>
 </ul>

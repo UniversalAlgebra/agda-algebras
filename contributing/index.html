@@ -6148,6 +6148,8 @@
       
         
       
+        
+      
     
     
     
@@ -6241,6 +6243,34 @@
     
   
     Group
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Classical/Sealed/GroupTheory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GroupTheory
   
 
     
@@ -14925,7 +14955,7 @@ make<span class="w"> </span>check<span class="w">        </span><span class="c1"
 <h3 id="slow-modules-stay-out-of-barrels">Slow modules stay out of barrels<a class="headerlink" href="#slow-modules-stay-out-of-barrels" title="Anchor link to this section">&para;</a></h3>
 <p><code>make check</code> checks every module through the generated aggregators (<code>src/Everything.agda</code>, and <code>src/EverythingLegacy.agda</code> for the frozen tree), so a slow module costs the build what it costs; it must not also cost every reader who imports a barrel (a module that only imports others, such as the root <code>agda-algebras</code> or <code>Examples.Classical.Groups</code>).  If a module you add takes 3 seconds or more to check on its own, as <code>make PROFILE=modules profile</code> reports after <code>make clean</code> (pinned to a performance core, if your processor has efficiency cores too), mark it <code>check-cost: heavy</code> in its front matter, say what it costs in its prose, and leave it out of its barrel, whose prose should link to it instead.  <code>make barrels</code> enforces this from the markers, and it fails as well on a module that is not a barrel and imports one (see <a href="#imports">Imports</a> below); <a href="/STYLE_GUIDE/#barrels-and-slow-modules">Barrels and slow modules</a> in the style guide has the details.</p>
 <h3 id="lemmas-at-a-concrete-structure">Lemmas at a concrete structure<a class="headerlink" href="#lemmas-at-a-concrete-structure" title="Anchor link to this section">&para;</a></h3>
-<p>At a concrete group whose operations compute (permutations, a Cayley table, a product or wreath product of such groups), Agda compares two spellings of one product by reducing both, in time that grows exponentially with the number of factors.  State a lemma for an arbitrary group and apply it at a concrete one with its elements given; in a module that applies lemmas at a concrete group, work in its sealed view (<code>Sealedᵍᵖ</code> of <code>Classical.Sealed.Group</code>, and <code>Sealedʳᵍ</code>, <code>Sealedᶜʳᵍ</code> for rings), compute in the group itself, and move a result between the two with the lemmas of <code>Classical.Sealed.Group</code>, their elements given.  <a href="/STYLE_GUIDE/#comparisons-at-a-concrete-structure">Comparisons at a concrete structure</a> in the style guide has the rules and the reasons, and <code>make probes</code> measures the cost.</p>
+<p>At a concrete group whose operations compute (permutations, a Cayley table, a product or wreath product of such groups), Agda compares two spellings of one product by reducing both, in time that grows exponentially with the number of factors.  State a lemma for an arbitrary group and apply it at a concrete one with its elements given; in a module that applies lemmas at a concrete group, work in its sealed view (<code>Sealedᵍᵖ</code> of <code>Classical.Sealed.Group</code>, and <code>Sealedʳᵍ</code>, <code>Sealedᶜʳᵍ</code> for rings), compute in the group itself, and move a result between the two with the lemmas of <code>Classical.Sealed.Group</code> (operations, products, subgroups) and <code>Classical.Sealed.GroupTheory</code> (normality, normal subgroups, and the rest of the group theory built from the operations), their elements given.  <a href="/STYLE_GUIDE/#comparisons-at-a-concrete-structure">Comparisons at a concrete structure</a> in the style guide has the rules and the reasons, and <code>make probes</code> measures the cost.</p>
 <h3 id="editor">Editor<a class="headerlink" href="#editor" title="Anchor link to this section">&para;</a></h3>
 <p>We recommend Emacs with <code>agda-mode</code> or VSCode with the <code>banacorn.agda-mode</code> extension.  Launch your editor from inside <code>nix develop</code> so the pinned Agda is on <code>PATH</code>; if you keep several checkouts, read the next section.</p>
 <h3 id="emacs-with-several-checkouts">Emacs with several checkouts<a class="headerlink" href="#emacs-with-several-checkouts" title="Anchor link to this section">&para;</a></h3>
