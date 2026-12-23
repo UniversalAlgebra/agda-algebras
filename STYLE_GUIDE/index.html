@@ -16277,7 +16277,7 @@
 <p><strong>Proof terms are training data</strong>.  Every definition, every lemma, every proof term is part of a corpus that downstream consumers will read.  Write with that in mind: small focused lemmas over large opaque ones; explicit type signatures over inferred ones; named helpers over <code>where</code>-clause one-offs; rich prose comments paired with formal statements.</p>
 </li>
 <li>
-<p><strong>Cubical portability by construction</strong>.  <code>Setoid/</code> is canonical for the current version (v3.0); <code>Cubical/</code> is the canonical long-term target (v4.0).  The Setoid-to-Cubical port should be mechanical, which means definitions in the canonical development should be stated in terms of the <code>Algebra</code> record's <code>Domain</code> equivalence; avoid Setoid-specific gadgets that have no Cubical analog.</p>
+<p><strong>Cubical portability by construction</strong>.  <code>Setoid/</code> is canonical for the current version (v3.x); <code>Cubical/</code> is the canonical long-term target (v4.0).  The Setoid-to-Cubical port should be mechanical, which means definitions in the canonical development should be stated in terms of the <code>Algebra</code> record's <code>Domain</code> equivalence; avoid Setoid-specific gadgets that have no Cubical analog.</p>
 </li>
 <li>
 <p><strong>Document the mathematics, not just the code</strong>.  A public definition's prose comment explains <em>what it means mathematically</em> and <em>when a mathematician would reach for it</em>, with citations to the literature where appropriate.  A comment that only restates the type signature in English fails the "why would I use this?" test.</p>

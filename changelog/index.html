@@ -14378,7 +14378,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [3.1.0] - 2026-12-23
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[3.1.0] - 2026-12-23">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -14386,6 +14397,28 @@
     <span class="md-ellipsis">
       
         Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
       
     </span>
   </a>
@@ -14421,7 +14454,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -14465,7 +14498,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -14553,7 +14586,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [3.1.0] - 2026-12-23
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[3.1.0] - 2026-12-23">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -14561,6 +14605,28 @@
     <span class="md-ellipsis">
       
         Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
       
     </span>
   </a>
@@ -14596,7 +14662,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -14640,7 +14706,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -14717,9 +14783,22 @@
 <p>The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and the version numbers follow <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a> with one exception: a name deprecated in one minor release may be removed in a later minor release, not only in a major one, as the <a href="/STYLE_GUIDE/#deprecation-policy">deprecation policy</a> says.</p>
 <hr />
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Anchor link to this section">&para;</a></h2>
+<hr />
+<h2 id="310-2026-12-23">[3.1.0] - 2026-12-23<a class="headerlink" href="#310-2026-12-23" title="Anchor link to this section">&para;</a></h2>
+<p>Version 3.1.0 adds sealed views of algebras, groups and rings, in which comparing two spellings of a product at a concrete group whose operations compute takes milliseconds where it took seconds, and it exports the identities of an arbitrary group that the coset lemmas are proved from.  It renames, changes and removes no public name, so a library that checks against 3.0.0 can move to 3.1.0 with no change, and the names deprecated in 3.0.0 stay, deprecated, until a later minor release.  The toolchain is that of 3.0.0, Agda 2.9.0 and standard-library 2.4.1, and a downstream library takes the flake at the tag <code>v3.1.0</code> as it took <code>v3.0.0</code>.</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Anchor link to this section">&para;</a></h3>
 <ul>
 <li><strong>Sealed views, and the conversion-cost probes</strong> (M1-24, #654).  <code>Setoid.Algebras.Sealed</code> defines the sealed view <code>Sealed 𝑨</code> of an algebra: the same domain, with the interpretation of every symbol behind <code>opaque</code>, isomorphic to <code>𝑨</code> by the identity (<code>Sealed-≅</code>) and satisfying the same identities (<code>sealed-⊧</code>, <code>unsealed-⊧</code>).  <code>Classical.Sealed</code> gives the sealed views of groups, rings and commutative rings (<code>Sealedᵍᵖ</code>, <code>Sealedʳᵍ</code>, <code>Sealedᶜʳᵍ</code>), with lemmas that each sealed operation agrees with the original, that a nested product moves between a group and its sealed view one factor at a time (<code>sealed-∙-cong-group</code>, and <code>sealed-⁻¹-cong-group</code> for an inverse), and that a subgroup of a group is a subgroup of its sealed view and back.  At a concrete group whose operations compute, comparing two spellings of a product takes time exponential in the number of factors (seconds at six factors of A₅); in the sealed view it takes under 10 ms.  The style guide's "Comparisons at a concrete structure" gives the rule, ADR-002 §1 (amendment v2.3) the cause, <code>make probes</code> checks the probes of <code>probes/</code> and prints their times (CI runs it after <code>make check</code>, for the checks alone), and <code>probes/flag-cost.sh</code> measures what a pragma flag (such as <code>--call-by-name</code>, the flag of Agda issue 4060) costs where the library computes.</li>
+<li><strong>The identities inside the coset lemmas</strong> (M3-14, #653).  <code>Classical.Structures.Group.Arithmetic</code>, which the barrel <code>Classical.Structures.Group</code> re-exports, defines the module <code>Group-Arithmetic 𝒢</code> over a group alone, with four identities of an arbitrary group, each stated in the operations of <code>Group-Op 𝒢</code> and taking its elements explicitly: <code>x\\y∙y\\z≈x\\z</code>, <code>x≈y⇒x\\y≈ε</code>, <code>gx\\gy≈x\\y</code> and <code>x//y∙y//z≈x//z</code>, where <code>x\\y</code> reads <code>x ⁻¹ ∙ y</code> and <code>x//y</code> reads <code>x ∙ y ⁻¹</code>.  They were steps in <code>where</code> clauses, which no other module could use, of the lemmas <code>∼-sym</code>, <code>∼-trans</code>, <code>≈⇒∼</code> and <code>∼-congˡ</code> of <code>Coset</code> (<code>Classical.Structures.Group.Cosets</code>) and <code>∼-sym</code> and <code>∼-trans</code> of <code>SubgroupRel</code> (<code>Classical.Structures.Group.Congruences</code>).  Those lemmas are now proved from them, and from the standard library's <code>⁻¹-anti-homo-\\</code> and <code>⁻¹-anti-homo-//</code> in place of two restatements, with their names, types and implicit arguments unchanged.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>A deprecated name may be removed in a minor release</strong> (#650).  The version numbers follow Semantic Versioning with one exception, which the opening of <code>CHANGELOG.md</code> and step 4 of the deprecation procedure in <code>docs/STYLE_GUIDE.md</code> now state: a name deprecated in one minor release may be removed in a later minor release, at the earliest the next one, and not only in a major release (decided 2026-12-01).  This release removes none.</li>
+<li><strong>The deprecation notices name no version for a removal</strong> (M1-27, #662).  <code>3.1.0</code> removes no name deprecated in <code>3.0.0</code>, so the eight texts under <code>src/</code> that said a deprecated name or module would be removed in v3.1 now say that it will be removed in a later minor release: the message of the caret <code>_̂_</code>'s <code>WARNING_ON_USAGE</code> in <code>Setoid.Algebras.Basic</code>, with the module's footnote on it, and the deprecation notices of <code>Legacy.Base.Complexity</code>, <code>Legacy.Base.Complexity.Basic</code>, <code>Legacy.Base.Complexity.CSP</code>, <code>Legacy.Base.Functions.Transformers</code>, <code>Legacy.Base.Relations.Continuous</code> and <code>Legacy.Base.Varieties.Invariants</code>.  Where a notice said that the content is kept for one minor cycle, it says for at least one.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>The unused-imports linter fails on a file it cannot read or write</strong> (#651).  <code>scripts/python/unused_imports.py</code>, which <code>make unused-imports</code> runs, exits 2 when it cannot read a file, whatever its flags (<code>--exit-zero</code> and <code>--json</code> included), where before it went on as if the corpus were whole.  With <code>--fix</code> it writes nothing when any file cannot be read, since a name used only through a <code>syntax</code> notation declared in the unread file would have been removed as unused, and it exits 2 when it cannot write a file.</li>
 </ul>
 <hr />
 <h2 id="300-2026-12-01">[3.0.0] - 2026-12-01<a class="headerlink" href="#300-2026-12-01" title="Anchor link to this section">&para;</a></h2>
@@ -14764,7 +14843,7 @@
 +  <strong><code>Classical.Operations</code> and <code>Classical.Equations</code> infrastructure</strong> (M3-2, #330).  Two shared-infrastructure modules that every concrete <code>Classical/X</code> structure depends on.  <a href="/Classical/Operations/"><code>src/Classical/Operations.lagda.md</code></a> provides the per-arity <code>Curry</code>/<code>Uncurry</code> helpers that bridge the foundational tuple-indexed operation form <code>(I → A) → A</code> (used in <code>Setoid.Algebras</code> and the universal-algebra meta-theory) with the curried user-facing form <code>A → A → A</code> (used at every classical-structure use site).  Since Agda has no η-rule for functions on a datatype such as <code>Fin 2</code>, <code>Uncurry₂ (Curry₂ f)</code> agrees with <code>f</code> only pointwise; that asymmetry is contained in <code>Uncurry₂</code> / <code>Curry₂</code>, and per-structure files do not write <code>pair</code>-style argument wrappers inline.  <a href="/Classical/Equations/"><code>src/Classical/Equations.lagda.md</code></a> provides generic equation builders parametric in a signature and operation symbols within it (<code>Associative</code>, <code>Commutative</code>, <code>Idempotent</code>, <code>LeftIdentity</code>, <code>RightIdentity</code>, <code>LeftInverse</code>, <code>RightInverse</code>, <code>DistributesOverˡ</code>, <code>DistributesOverʳ</code>, <code>AbsorbsLeft</code>, <code>AbsorbsRight</code>).  This module is the <em>syntactic dual</em> of stdlib's <code>Algebra.Definitions</code>, which provides the same inventory at the evaluated level; together with <code>Classical.Operations</code>, it is why <code>Classical/</code> exists as a parallel hierarchy rather than as a stdlib shim.  Per-structure <code>Classical/Theories/X.lagda.md</code> files consume these builders in one-line compositions rather than re-deriving each equation.  See <a href="/adr/002-classical-layer-design/">ADR-002 §1, §3</a> for the rationale.
 +  <strong>Self-documenting <code>OperationSymbolsOf</code> and <code>ArityOf</code> aliases</strong> (M3-2, #330).  Added to <a href="/Overture/Signatures/"><code>src/Overture/Signatures.lagda.md</code></a>, definitionally <code>proj₁</code> and <code>proj₂</code> of a signature.  Per <a href="/adr/002-classical-layer-design/">ADR-002 v2 §1</a>, they are the names for signature components throughout the live trees, where the bracket projections <code>∣_∣</code> and <code>∥_∥</code> are deprecated (see "Deprecated").
 +  <strong>Operation-symbol-interpretation notation <code>_^_</code></strong> (M3-2, #330; M4-1b, #368).  The ASCII <code>_^_</code> is the canonical infix for the interpretation of an operation symbol in an algebra, and the live trees use it; the combining-caret <code>_̂_</code> is deprecated (see "Deprecated").  See <a href="/adr/002-classical-layer-design/">ADR-002 v2 §7</a>.</p>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Anchor link to this section">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Anchor link to this section">&para;</a></h3>
 <ul>
 <li><strong>Toolchain: Agda 2.6.2 to 2.9.0, standard library 1.7 to 2.4.1</strong> (M1-1, #250; M1-15, #588; M1-17, #597).  The flake builds Agda from agda/agda at its tag <code>v2.9.0</code> (released 2026-11-13) and pins agda/agda-stdlib at its tag <code>v2.4.1</code> (released 2026-11-17, the compatibility release for Agda 2.9.0); <code>agda-algebras.agda-lib</code> depends on <code>standard-library-2.4</code>.  nixpkgs packages standard-library 2.4.1 but not yet Agda 2.9.0, so the flake builds Agda itself (#641 returns it to nixpkgs' Agda).  <code>INSTALL.md</code> also gives two paths without Nix, Agda's prebuilt binary and a <code>cabal</code> build, each with standard-library 2.4.1.  During the 3.0 development the library targeted Agda 2.8.0 with standard-library 2.3, then a pre-release of Agda 2.9.0 with standard-library 2.3 patched for it; neither is a target of this release.</li>
 <li><strong>Pragma: unchanged from 2.0.1</strong> (M1-1, #250; M1-16, #594).  Every module, <code>Legacy/</code> included, and both generated aggregators are checked under <code>--without-K --exact-split --safe</code>, as in 2.0.1.  The 3.0 development switched the library to <code>--cubical-compatible</code> (M1-1) and switched it back (M1-16), because standard-library 3.0 is <code>--without-K</code> and a <code>--cubical-compatible</code> module cannot import it (<code>CoInfectiveImport</code>), nothing imported this library from Cubical Agda, and the whole library checked about 11% faster from source under <code>--without-K</code>.  No definition, statement or proof depends on the flag; the prose that blamed the <code>Fin n</code> η-gap or the absence of function extensionality on <code>--without-K</code> now names the real cause.  See <a href="/adr/011-without-k/">ADR-011</a>.</li>
@@ -14833,7 +14912,7 @@
 <li><strong><code>src/X/Y/Z.agda</code> skeleton companions</strong> (127 files) that were mechanically derived from the LaTeX-literate sources by <code>admin/illiterator/</code>, itself removed with the Jekyll machinery.</li>
 <li><strong><code>docs/INSTALL_AGDA.md</code></strong>, superseded by <code>INSTALL.md</code>.</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Anchor link to this section">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Anchor link to this section">&para;</a></h3>
 <ul>
 <li><strong>The classic site no longer keeps pages of removed modules</strong>.  The <code>html</code> target wrote the <code>agda --html</code> output into <code>html/</code> without clearing it, and CI restores that directory from its cache, so a module deleted from the library kept its page under <code>/classic/</code>.  The target now clears the directory first, as <code>agda-md</code> already does for its own output.</li>
 <li><strong>The landing page's corpus stats no longer rot</strong> (#575).  <code>docs/index.md</code> advertises how many literate modules the library holds and how many lines of Agda they contain.  Those two figures were recomputed by the MkDocs hook on every build, but the hook rewrote only the <em>rendered</em> page and never wrote back, so the values committed in the source, which are the ones GitHub renders, stayed at their 2026-07-28 reading (302 modules, 60k lines) while the library grew.  <a href="https://github.com/ualib/agda-algebras/blob/master/scripts/python/corpus_stats.py"><code>scripts/python/corpus_stats.py</code></a> now counts the figures and writes them into the page (<code>make corpus-stats</code>), and CI fails when a committed value has drifted (<code>make corpus-stats-check</code>, the <em>Landing-page stats</em> job), so the pull request that moves a number is the one that refreshes the page.  The two hand-written literals beside them are counted as well: the machine-checked share is the proportion of canonical modules whose <code>OPTIONS</code> pragma carries <code>--safe</code>, and the Agda and standard-library versions are read from <code>mkdocs.yml</code>'s site variables and reconciled against <code>agda-algebras.agda-lib</code>'s <code>depend:</code> line and the version-floor guards in <code>flake.nix</code>.</li>
